@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    color:#fff;
+    text-align:center;
+    overflow-x:hidden;
+}
+.hidden{display:none;}
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+#login{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+    text-align:center;
+}
+h1{margin-top:20px;}
+.typing{
+    font-size:28px;
+    font-weight:bold;
+    min-height:40px;
+}
+.cake{
+    font-size:90px;
+    cursor:pointer;
+}
+.candle{font-size:40px;}
+.heart{
+    position:absolute;
+    color:pink;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0;}
+    to{transform:translateY(-10vh);opacity:1;}
+}
+.slideshow img{
+    width:90%;
+    max-width:350px;
+    border-radius:20px;
+    display:none;
+    margin:10px auto;
+}
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation:fall 3s linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+    from{transform:scale(0);}
+    to{transform:scale(20);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD PAGE -->
+<div id="login">
+    <h2>🔒 Enter the secret word</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<!-- 🎉 MAIN PAGE -->
+<div id="main" class="hidden">
+
+<h1>🎂 Happy Birthday 🎉</h1>
+<div class="typing" id="typing"></div>
+
+<button onclick="playMusic()">🎶 Play Birthday Song</button>
+<p id="countdown"></p>
+
+<div class="cake" onclick="blowCandle()">
+    🎂
+    <div class="candle" id="candle">🕯️</div>
+    <p>(Tap to blow candle)</p>
+</div>
+
+<h3>📸 Memories</h3>
+<div class="slideshow">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+</div>
+
+</div>
+
+<audio id="song" src="birthday.mp3"></audio>
+
+<script>
+/* 🔐 PASSWORD */
+function unlock(){
+    if(document.getElementById("pass").value==="love"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("main").classList.remove("hidden");
+        typeName();
+    } else alert("Wrong password ❤️");
+}
+
+/* ✏️ EDIT NAME & DATE */
+const nameText="Dear Sashwat ❤️";
+const birthday=new Date("2026-02-10").getTime();
+
+/* ⌨️ TYPING EFFECT */
+let i=0;
+function typeName(){
+    if(i<nameText.length){
+        document.getElementById("typing").innerHTML+=nameText.charAt(i);
+        i++;
+        setTimeout(typeName,120);
+    }
+}
+
+/* ⏳ COUNTDOWN */
+setInterval(()=>{
+    const now=new Date().getTime();
+    const diff=birthday-now;
+    if(diff<=0){
+        document.getElementById("countdown").innerHTML="🎉 IT'S YOUR BIRTHDAY 🎉";
+        confettiBlast();
+        fireworks();
+    } else {
+        document.getElementById("countdown").innerHTML=
+        "⏳ "+Math.floor(diff/(1000*60*60*24))+" days left";
+    }
+},1000);
+
+/* 🎶 MUSIC */
+function playMusic(){
+    document.getElementById("song").play();
+}
+
+/* 🕯️ CANDLE */
+function blowCandle(){
+    document.getElementById("candle").innerHTML="💨";
+}
+
+/* ❤️ HEART TREE */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+/* 📸 SLIDESHOW */
+let s=0;
+const slides=document.querySelectorAll(".slideshow img");
+setInterval(()=>{
+    slides.forEach(x=>x.style.display="none");
+    slides[s%slides.length].style.display="block";
+    s++;
+},2500);
+
+/* 🎊 CONFETTI */
+function confettiBlast(){
+    for(let i=0;i<100;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+/* 🎆 FIREWORKS */
+function fireworks(){
+    for(let i=0;i<20;i++){
+        const f=document.createElement("div");
+        f.className="firework";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
